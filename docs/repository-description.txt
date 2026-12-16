@@ -1,0 +1,1 @@
+基于 Spring Boot 3、Redis、Kafka 与 ShardingSphere 的本地生活高并发学习项目，包含 Token 登录、多级缓存、秒杀异步订单、分库分表与可复现压测脚本。维护者 fzl。

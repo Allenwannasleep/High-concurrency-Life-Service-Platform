@@ -1,0 +1,19 @@
+High-concurrency Life Service Platform
+Maintainer of this repository: fzl
+Based on HMDP Plus. Original license: Apache License 2.0.
+
+Retained upstream attribution:
+Copyright 2023 shining-stars-lk (as supplied in LICENSE).
+Original source @author label: 阿星不是程序员.
+Repeated author-only JavaDoc lines have been consolidated into this notice;
+removing those labels does not transfer authorship of inherited code to fzl.
+
+Existing Apache, SnakeYAML and other third-party copyright/license headers
+remain in their source files. Package names are retained for compatibility.
+The ID generator module identifies its upstream basis in its own README.
+
+Changes in this distribution include password-login/error handling fixes,
+benchmark scripts and a local-cache test toggle, documentation, safe public
+schema/examples, and removal of credential-bearing browser debug output.
+Files with consolidated author labels were mechanically modified for this
+distribution; functional comments and copyright/license notices are retained.
