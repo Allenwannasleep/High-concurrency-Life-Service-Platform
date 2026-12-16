@@ -50,21 +50,30 @@ Java 17 · Spring Boot 3.5.4 · MyBatis-Plus · Redis · Redisson · Kafka · Sh
 ## 项目结构
 
 ```text
-hmdp-core-service/             业务入口、控制器、服务、Kafka 消费
-hmdp-common/                   公共工具、异常与常量
-hmdp-parameter/                DTO / VO
-hmdp-sharding/                 分片适配
-hmdp-id-generator-framework/   分布式 ID
-hmdp-redis-tool-framework/     Redis 缓存、限流与令牌
-hmdp-redisson-framework/       锁、延迟队列等组件
-hmdp-mq-framework/             消息生产与消费抽象
-hmdp-vue3/                     Vue 前端
+life-service-core-service/             业务入口、控制器、服务、Kafka 消费
+life-service-common/                   公共工具、异常与常量
+life-service-parameter/                DTO / VO
+life-service-sharding/                 分片适配
+life-service-id-generator-framework/   分布式 ID
+life-service-redis-tool-framework/     Redis 缓存、限流与令牌
+life-service-redisson-framework/       锁、延迟队列等组件
+life-service-mq-framework/             消息生产与消费抽象
+life-service-vue3/                     Vue 前端
 sql/public/                   无历史用户数据的建表与演示数据
 benchmark/                    压测脚本
 docs/                         实验与安全说明
 ```
 
 ## 本地启动
+
+Windows 建议克隆到较短路径，并启用 Git 长路径支持（仅对本次克隆仓库生效）：
+
+```powershell
+git clone -c core.longpaths=true https://github.com/Allenwannasleep/High-concurrency-Life-Service-Platform.git
+cd High-concurrency-Life-Service-Platform
+```
+
+模块目录与构建产物统一使用 `life-service-*` 命名。数据库名称、Redis Key 和 Java 包名暂不迁移，以兼容已有数据和配置。
 
 仅在隔离的学习/测试环境运行。需要 JDK 17、Maven、Node.js（兼容 Vite 6）、MySQL 8、Redis、Kafka；本项目未提供一键安装中间件。
 
@@ -91,7 +100,7 @@ SOURCE sql/public/hmdp_1.sql;
 首次克隆后复制模板（已有配置时不要覆盖）：
 
 ```powershell
-Copy-Item hmdp-core-service/src/main/resources/shardingsphere.example.yaml hmdp-core-service/src/main/resources/shardingsphere.yaml
+Copy-Item life-service-core-service/src/main/resources/shardingsphere.example.yaml life-service-core-service/src/main/resources/shardingsphere.yaml
 ```
 
 在生成的 `shardingsphere.yaml` 中填写两处数据库用户名与密码。该文件被 Git 忽略；不要强制提交。
@@ -103,8 +112,8 @@ Copy-Item hmdp-core-service/src/main/resources/shardingsphere.example.yaml hmdp-
 在项目根目录执行：
 
 ```powershell
-mvn -pl hmdp-core-service -am package -DskipTests
-java -Xms256m -Xmx1536m -jar hmdp-core-service/target/hmdp-core-service-0.0.1-SNAPSHOT.jar --mybatis-plus.configuration.log-impl=org.apache.ibatis.logging.nologging.NoLoggingImpl
+mvn -pl life-service-core-service -am package -DskipTests
+java -Xms256m -Xmx1536m -jar life-service-core-service/target/life-service-core-service-0.0.1-SNAPSHOT.jar --mybatis-plus.configuration.log-impl=org.apache.ibatis.logging.nologging.NoLoggingImpl
 ```
 
 后端默认地址：`http://127.0.0.1:8085`。`-DskipTests` 只表示跳过单元测试，不代表功能验证通过。
@@ -114,7 +123,7 @@ java -Xms256m -Xmx1536m -jar hmdp-core-service/target/hmdp-core-service-0.0.1-SN
 另开终端：
 
 ```powershell
-cd hmdp-vue3
+cd life-service-vue3
 npm ci
 npm run dev -- --host 127.0.0.1
 ```

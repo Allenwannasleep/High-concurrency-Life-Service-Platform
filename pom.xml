@@ -20,7 +20,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.javaup</groupId>
-    <artifactId>hmdp-plus</artifactId>
+    <artifactId>life-service-platform</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
 
@@ -28,14 +28,14 @@
     <description>Local life service platform with Redis caching, Kafka orders, sharding and reproducible benchmark tools. Maintained by fzl.</description>
 
     <modules>
-        <module>hmdp-common</module>
-        <module>hmdp-sharding</module>
-        <module>hmdp-core-service</module>
-        <module>hmdp-redisson-framework</module>
-        <module>hmdp-redis-tool-framework</module>
-        <module>hmdp-id-generator-framework</module>
-        <module>hmdp-mq-framework</module>
-        <module>hmdp-parameter</module>
+        <module>life-service-common</module>
+        <module>life-service-sharding</module>
+        <module>life-service-core-service</module>
+        <module>life-service-redisson-framework</module>
+        <module>life-service-redis-tool-framework</module>
+        <module>life-service-id-generator-framework</module>
+        <module>life-service-mq-framework</module>
+        <module>life-service-parameter</module>
     </modules>
 
     <properties>

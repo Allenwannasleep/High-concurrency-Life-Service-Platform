@@ -57,7 +57,7 @@ __pycache__/
 .env.*
 !.env.example
 benchmark/results/
-hmdp-core-service/src/main/resources/shardingsphere.yaml
+life-service-core-service/src/main/resources/shardingsphere.yaml
 sql/hmdp_0.sql
 sql/hmdp_1.sql
 *.jtl
